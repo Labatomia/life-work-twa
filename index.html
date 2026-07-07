@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life-Work Balance</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--tg-theme-bg-color, #ffffff);
+            color: var(--tg-theme-text-color, #000000);
+            padding: 20px;
+            margin: 0;
+        }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: var(--tg-theme-button-color, #2481cc); 
+                 color: var(--tg-theme-button-text-color, #ffffff); border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <h2>Новая задача / Привычка</h2>
+    <div class="form-group">
+        <label for="taskText">Что нужно сделать?</label>
+        <input type="text" id="taskText" placeholder="Например: Выпить стакан воды">
+    </div>
+    <div class="form-group">
+        <label for="taskType">Категория</label>
+        <select id="taskType">
+            <option value="Work">💼 Работа (Тайм-менеджмент)</option>
+            <option value="Health">🍏 Здоровье (Биохакинг)</option>
+        </select>
+    </div>
+    <button id="saveBtn">Сохранить</button>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Расширяем на весь экран
+
+        document.getElementById('saveBtn').addEventListener('click', () => {
+            const text = document.getElementById('taskText').value;
+            const type = document.getElementById('taskType').value;
+
+            if(!text) {
+                alert('Введите текст!');
+                return;
+            }
+
+            const data = { text: text, type: type };
+            
+            // Отправляем данные обратно боту
+            tg.sendData(JSON.stringify(data));
+            tg.close(); // Закрываем мини-апп
+        });
+    </script>
+</body>
+</html>
